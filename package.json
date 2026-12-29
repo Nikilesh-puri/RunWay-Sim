@@ -1,8 +1,9 @@
 {
-  "name": "react-example",
+  "name": "runway-sim",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "description": "RunWay-Sim — Indian personal finance runway, EMI and what-if simulator with a Hinglish AI assistant.",
   "scripts": {
     "dev": "tsx server.ts",
     "start": "node server.ts",

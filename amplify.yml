@@ -1,0 +1,18 @@
+# AWS Amplify Hosting build spec for RunWay-Sim (frontend).
+# Amplify runs `npm ci` (falls back to `npm install`) and then publishes `dist/`.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci || npm install
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*
