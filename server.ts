@@ -1,5 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
+import cors from 'cors';
+import serverless from 'serverless-http';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -159,8 +161,9 @@ function sanitizeJsonText(raw: string): string {
   return trimmed;
 }
 
-async function startServer() {
+async function createApp() {
   const app = express();
+  app.use(cors({ origin: true }));
   app.use(express.json({ limit: '1mb' }));
 
   app.get('/api/health', (_req, res) => {
@@ -310,14 +313,14 @@ async function startServer() {
   });
 
   const isProd = process.env.NODE_ENV === 'production';
-  if (!isProd) {
+  if (!isProd && !process.env.AWS_LAMBDA_FUNCTION_NAME) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
     });
     app.use(vite.middlewares);
-  } else {
+  } else if (!process.env.AWS_LAMBDA_FUNCTION_NAME) {
     const distPath = path.resolve(__dirname, 'dist');
     if (fs.existsSync(distPath)) {
       app.use(express.static(distPath));
@@ -327,13 +330,28 @@ async function startServer() {
     }
   }
 
-  const port = Number(process.env.PORT || 3000);
-  app.listen(port, '0.0.0.0', () => {
-    console.log(`RunwaySim server running at http://localhost:${port}`);
-  });
+  return app;
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start RunwaySim server:', err);
-  process.exit(1);
-});
+const appPromise = createApp();
+let slsHandler: ((event: any, context: any) => Promise<any>) | null = null;
+
+export const handler = async (event: any, context: any) => {
+  const app = await appPromise;
+  if (!slsHandler) slsHandler = serverless(app);
+  return slsHandler(event, context);
+};
+
+if (!process.env.AWS_LAMBDA_FUNCTION_NAME) {
+  appPromise
+    .then((app) => {
+      const port = Number(process.env.PORT || 3000);
+      app.listen(port, '0.0.0.0', () => {
+        console.log(`RunwaySim server running at http://localhost:${port}`);
+      });
+    })
+    .catch((err) => {
+      console.error('Failed to start RunwaySim server:', err);
+      process.exit(1);
+    });
+}
