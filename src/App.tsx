@@ -41,7 +41,7 @@ import { ChatIcon, DeckIcon, GearIcon } from './components/Icons';
 
 const SETTINGS_STORAGE_KEY = 'runwaysim_ai_settings_v1';
 const LANG_STORAGE_KEY = 'runwaysim_lang_v1';
-const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/+$/, "");
 
 const DEFAULT_SETTINGS: AISettings = {
   apiKey: '',
