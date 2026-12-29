@@ -41,6 +41,7 @@ import { ChatIcon, DeckIcon, GearIcon } from './components/Icons';
 
 const SETTINGS_STORAGE_KEY = 'runwaysim_ai_settings_v1';
 const LANG_STORAGE_KEY = 'runwaysim_lang_v1';
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 
 const DEFAULT_SETTINGS: AISettings = {
   apiKey: '',
@@ -149,7 +150,7 @@ export default function App() {
   // Check if server-side Gemini is available
   useEffect(() => {
     let active = true;
-    fetch('/api/health')
+    fetch(`${API_BASE}/api/health`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (active && data?.serverGeminiConfigured) {
@@ -673,7 +674,7 @@ export default function App() {
         if (settings.apiKey.trim()) {
           headers['x-gemini-api-key'] = settings.apiKey.trim();
         }
-        const res = await fetch('/api/chat', {
+        const res = await fetch(`${API_BASE}/api/chat`, {
           method: 'POST',
           headers,
           body: JSON.stringify({
