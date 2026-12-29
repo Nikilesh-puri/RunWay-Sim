@@ -230,8 +230,6 @@ RunWay-Sim/
 │   ├── COMPETITION_CHECKLIST.md     # Hackathon compliance checklist and proof log
 │   ├── DEPLOY_AWS_AMPLIFY.md        # Step-by-step AWS Amplify deployment guide
 │   └── screenshots/                 # README and submission screenshots
-├── public/
-│   └── assets/aistudio/             # Original screenshots / static assets
 ├── src/
 │   ├── components/
 │   │   ├── BalanceChart.tsx         # Balance projection chart

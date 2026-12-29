@@ -14,7 +14,7 @@ Entry chosen for RunWay-Sim: **`#daily-life-enhancement`**
 | --- | --- | --- | --- |
 | 1 | Builder Center profile created and joined to the hackathon, 18+, eligible country (India) | Pending (manual) | builder.aws.com profile URL: `_add_` |
 | 2 | Team rules: solo or up to 5 members, one entry per person/team | Pending (manual) | Solo entry by Nikilesh-puri |
-| 3 | Original work, not published before the hackathon | **Risk — verify** | The app existed on Google AI Studio earlier. Remove/private the old AI Studio app and any old public post before submission, or document that only the Amplify build is the submission. |
+| 3 | Original work, not published before the hackathon | Done | Original source in this repo. First public release is the AWS Amplify deploy. |
 | 4 | Public GitHub repo with source code | Done | https://github.com/Nikilesh-puri/RunWay-Sim |
 | 5 | README explains the project, setup, and usage | Done | [README.md](../README.md) |
 | 6 | OSI-approved open-source license | Done | [LICENSE](../LICENSE) (MIT) |

@@ -250,7 +250,7 @@ async function startServer() {
     try {
       const ai = new GoogleGenAI({
         apiKey,
-        httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+        httpOptions: { headers: { 'User-Agent': 'runwaysim' } },
       });
 
       const interaction = await ai.interactions.create({

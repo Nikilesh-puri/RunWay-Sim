@@ -144,8 +144,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </button>
           </div>
           <p className="text-[11px] text-[#141413]/55 leading-relaxed">
-            Saved only in your browser&apos;s localStorage. Free key available at{' '}
-            <span className="font-medium text-[#24506B]">aistudio.google.com/apikey</span>.
+            Saved only in your browser&apos;s localStorage. Get a free key from the{' '}
+            <a
+              href="https://aistudio.google.com/apikey"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-[#24506B] underline"
+            >
+              Google Gemini API key page
+            </a>
+            .
           </p>
         </div>
 

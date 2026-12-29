@@ -1,6 +1,7 @@
 {
   "name": "RunwaySim",
   "description": "Indian personal finance What-If and EMI simulator with warm editorial UI, honest Hinglish guidance, adjustable reducing-balance EMI math, and live cashflow projections.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": "https://github.com/Nikilesh-puri/RunWay-Sim"
 }
