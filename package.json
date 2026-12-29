@@ -8,6 +8,7 @@
     "dev": "tsx server.ts",
     "start": "node server.ts",
     "build": "vite build",
+    "build:lambda": "esbuild server.ts --bundle --format=esm --platform=node --target=node20 --outfile=dist-lambda/index.js --external:vite --external:@vitejs/devtools/config --external:esbuild --external:lightningcss",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
