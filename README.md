@@ -330,7 +330,7 @@ RunWay-Sim is built for the **AWS Amplify Your Ideas** hackathon (Dec 7, 2026 �
 | Item | Choice / status |
 | --- | --- |
 | Category | `#daily-life-enhancement` (alt: `#commercial-potential`) |
-| Live URL on AWS Amplify | Add after deploy — see [Deploy](#deployment-on-aws-amplify) |
+| Live URL on AWS Amplify | https://runway-sim.amplify.app |
 | AWS Agent Toolkit + Amplify skill proof | See [docs/COMPETITION_CHECKLIST.md](docs/COMPETITION_CHECKLIST.md) |
 | Public GitHub repo + README + OSI license | This repo + [MIT LICENSE](LICENSE) |
 | Demo video (< 3 min) | Pending — script outline in the checklist |
@@ -356,6 +356,11 @@ The repo includes [`amplify.yml`](amplify.yml) for AWS Amplify Hosting. Amplify 
 
 - **Static hosting only** — the full simulator, charts, ledger, demos and Basic Mode AI parser work on any static host. The optional Express `/api/chat` Gemini route is not available on static hosting.
 - **With AI on Amplify** — add the Express server as an Amplify Function (or compute) and set `GEMINI_API_KEY` as an environment variable there.
+- **Live production architecture** — the current deployment uses:
+  - Frontend hosted on AWS Amplify Gen 3 at https://runway-sim.amplify.app (React + Vite).
+  - Live backend API (`/api/health`, `/api/chat`) on AWS Lambda (`runway-sim-api`, region `us-east-1`, Function URL), connected from the frontend via the `VITE_API_BASE_URL` build environment variable.
+  - `GEMINI_API_KEY` stored securely only in AWS Lambda environment variables (never hardcoded or exposed in the frontend).
+  - Function URL CORS is disabled so Express handles a single clean `Access-Control-Allow-Origin` header.
 
 Step-by-step console instructions, environment variables, and an optional custom domain: **[docs/DEPLOY_AWS_AMPLIFY.md](docs/DEPLOY_AWS_AMPLIFY.md)**.
 
