@@ -331,11 +331,17 @@ RunWay-Sim is built for the **AWS Amplify Your Ideas** hackathon (Dec 7, 2026 �
 | --- | --- |
 | Category | `#daily-life-enhancement` (alt: `#commercial-potential`) |
 | Live URL on AWS Amplify | https://runway-sim.amplify.app |
-| AWS Agent Toolkit + Amplify skill proof | See [docs/COMPETITION_CHECKLIST.md](docs/COMPETITION_CHECKLIST.md) |
+| AWS Agent Toolkit + Amplify skill proof | Verified (aws-amplify v3, aws-serverless v8) — [see proof below](docs/screenshots/aws-agent-toolkit-skills-proof.jpg) |
 | Public GitHub repo + README + OSI license | This repo + [MIT LICENSE](LICENSE) |
 | Demo video (< 3 min) | Pending — script outline in the checklist |
 | Builder Center article (500+ words) | Pending — outline in the checklist |
 | Running cost | Basic Mode = ₹0 AI cost; Amplify Basic tier = $0/mo; optional Gemini key |
+
+### Using the AWS Agent Toolkit Amplify skill
+
+The `aws-amplify` (v3) and `aws-serverless` (v8) skills were installed via `aws agent-toolkit add-skill` and verified using `aws agent-toolkit list-installed-skills`.
+
+![AWS Agent Toolkit skills proof](docs/screenshots/aws-agent-toolkit-skills-proof.jpg)
 
 ### How the project maps to the judging criteria
 

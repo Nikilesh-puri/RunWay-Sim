@@ -19,7 +19,7 @@ Entry chosen for RunWay-Sim: **`#daily-life-enhancement`**
 | 5 | README explains the project, setup, and usage | Done | [README.md](../README.md) |
 | 6 | OSI-approved open-source license | Done | [LICENSE](../LICENSE) (MIT) |
 | 7 | Live, public URL hosted on **AWS Amplify** (free/Basic tier) | **Pending — deploy** | `_add Amplify URL after deploy_` — steps in [DEPLOY_AWS_AMPLIFY.md](DEPLOY_AWS_AMPLIFY.md) |
-| 8 | AWS Agent Toolkit + **AWS Amplify skill** installed and used (proof) | **Pending** | Save screenshots/logs in `docs/proof/` — see section 3 |
+| 8 | AWS Agent Toolkit + **AWS Amplify skill** installed and used (proof) | **Verified** | [docs/screenshots/aws-agent-toolkit-skills-proof.jpg](screenshots/aws-agent-toolkit-skills-proof.jpg) — see section 3 |
 | 9 | Demo video, public, **under 3 minutes** (YouTube / Vimeo / Facebook / Youku) | Pending (manual) | `_add video URL_` — script in section 4 |
 | 10 | Video **spoken mention** of the competition ("Amplify Your Ideas") | Pending | Required inside the video audio |
 | 11 | Video description starts with `#AWSAmplifyCompetition  ` (with trailing spaces as stated in rules) | Pending | Copy from official rules page |
@@ -42,7 +42,9 @@ Entry chosen for RunWay-Sim: **`#daily-life-enhancement`**
 
 ---
 
-## 3. AWS Agent Toolkit + Amplify skill proof (pending)
+## 3. AWS Agent Toolkit + Amplify skill proof
+
+Proof: [docs/screenshots/aws-agent-toolkit-skills-proof.jpg](screenshots/aws-agent-toolkit-skills-proof.jpg)
 
 The rules require you to **install the AWS Agent Toolkit and the AWS Amplify skill and use them** for the submission.
 
